@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SABA — My Digital Heart ❤️</title>
+<meta name="claude:search" content="An animated romantic website: a huge glowing pink heart built from digital scanlines and characters over pink Matrix-style digital rain. The heart fills with multilingual love phrases, dissolves into particles that spell I love you, and bursts into sparks when clicked. Includes an Arabic love message and a surprise button. Similar to a Matrix-style digital valentine.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Orbitron:wght@900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#020003;--pk:#ff2d95;--mg:#d6139a;--wh:#ffe3f1;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--wh);font-family:Cairo,Tahoma,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body.lock{overflow:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+#rain{z-index:1;opacity:0}
+#halo{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at 50% 44%,rgba(2,0,3,.72),rgba(2,0,3,0) 52%)}
+#dark{position:fixed;inset:0;z-index:3;background:var(--bg);opacity:0;transition:opacity 4.5s ease;pointer-events:none}
+#heart{z-index:4;touch-action:pan-y;cursor:pointer;filter:drop-shadow(0 0 7px rgba(255,45,149,.75))}
+.q #heart{filter:none}
+.sur:not(.q) #heart{filter:drop-shadow(0 0 16px #ff2d95)}
+.ui{position:relative;z-index:5;pointer-events:none}
+#hero{height:100svh;min-height:520px;position:relative;text-align:center}
+#top{position:absolute;top:4.5vh;left:0;right:0}
+#name{margin:0;direction:ltr;font:900 clamp(38px,11vw,72px)/1 Orbitron,"Arial Black",sans-serif;letter-spacing:.22em;padding-left:.22em;color:#fff;cursor:pointer;pointer-events:auto;opacity:0;transition:opacity 2.5s,text-shadow 1s;text-shadow:0 0 10px var(--pk),0 0 28px var(--mg)}
+#name span{display:inline-block}
+#name.aura{text-shadow:0 0 18px #fff,0 0 42px var(--pk),0 0 90px var(--mg)}
+#name.aura span{animation:pl 1.2s ease-in-out 3;animation-delay:calc(var(--i)*.15s)}
+@keyframes pl{50%{transform:translateY(-7px) scale(1.14);text-shadow:0 0 14px #fff,0 0 36px var(--pk),0 0 70px var(--pk)}}
+.sub{font:12px/1 "Share Tech Mono",monospace;letter-spacing:.5em;color:#ff7fc0;margin-top:1.2em;opacity:0;transition:opacity 3s .6s;direction:ltr}
+.ar{font:600 15px/1 Cairo,sans-serif;color:#ffb3d9;margin-top:.7em;opacity:0;transition:opacity 3s 1s}
+.go #name,.go .sub,.go .ar{opacity:1}
+#cap{position:absolute;top:79vh;left:0;right:0;font:13px "Share Tech Mono",monospace;letter-spacing:.1em;color:#ffb3d9;opacity:0;transition:opacity .9s;text-shadow:0 0 10px var(--pk);direction:ltr}
+.sur #cap{opacity:0!important}
+#hint{position:absolute;bottom:4vh;left:0;right:0;font:24px "Share Tech Mono",monospace;color:#ff7fc0;opacity:0;transition:opacity 2s;animation:bob 2s ease-in-out infinite}
+.go2 #hint{opacity:.8}.sur #hint{opacity:0}
+@keyframes bob{50%{transform:translateY(8px)}}
+#msg{max-width:680px;margin:0 auto;padding:14vh 7vw 20vh;background:linear-gradient(rgba(2,0,3,0),rgba(2,0,3,.78) 16%,rgba(2,0,3,.78) 84%,rgba(2,0,3,0))}
+.sur #msg{opacity:0;pointer-events:none;transition:opacity 1.6s}
+.rv{opacity:0;transform:translateY(22px);filter:blur(6px);transition:opacity 1.8s ease,transform 1.8s ease,filter 1.8s ease}
+.rv.on{opacity:1;transform:none;filter:none}
+#msg p{font-size:clamp(17px,4.5vw,23px);line-height:2.15;margin:0 0 1.7em;color:#ffdcee;text-shadow:0 0 14px rgba(255,45,149,.35)}
+.end{text-align:center;margin-top:3em}
+.btn{font:800 20px Cairo,sans-serif;color:#fff;background:rgba(255,45,149,.08);border:1px solid var(--pk);border-radius:40px;padding:.7em 1.8em;cursor:pointer;pointer-events:auto;box-shadow:0 0 18px rgba(255,45,149,.55),inset 0 0 12px rgba(255,45,149,.3);animation:gl 2.4s ease-in-out infinite}
+@keyframes gl{50%{box-shadow:0 0 34px rgba(255,45,149,.95),inset 0 0 20px rgba(255,45,149,.5)}}
+#toast,#final{position:fixed;top:76vh;left:0;right:0;z-index:7;text-align:center;pointer-events:none;padding:0 7vw}
+#toast{font:800 clamp(18px,5vw,24px) Cairo,sans-serif;color:#fff;text-shadow:0 0 14px var(--pk);opacity:0;transition:opacity .6s}
+#toast.on{opacity:1}
+#final{font:800 clamp(22px,6.2vw,40px)/1.7 Cairo,sans-serif;color:#fff;text-shadow:0 0 16px var(--pk),0 0 44px var(--mg);opacity:0;transition:opacity 4s 3s}
+.sur #final{opacity:1}
+#back{position:fixed;z-index:8;bottom:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--pk);background:none;color:var(--pk);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 3s 8s}
+.sur #back{opacity:.55;pointer-events:auto}
+</style>
+</head>
+<body>
+<canvas id="rain"></canvas><div id="halo"></div><div id="dark"></div><canvas id="heart" aria-label="A glowing digital heart"></canvas>
+<div class="ui">
+<section id="hero">
+ <div id="top"><h1 id="name" aria-label="SABA"></h1><div class="sub">MY DIGITAL HEART</div><div class="ar">صبا · صبصب</div></div>
+ <div id="cap"></div><div id="hint">↓</div>
+</section>
+<section id="msg">
+<p class="rv">صبا، يا صبصب... يمكن هالموقع كله مجرد أكواد وألوان وحركات، بس كل تفصيلة فيه عملتها وأنا بفكر فيكي. حبيت أعمل إلك عالم صغير مختلف، يكون فيه اسمك بكل مكان، وقلب ما بتوقف نبضاته الرقمية عن إنه يحكيلك قديش إنتِ غالية عليّ.</p>
+<p class="rv">بتمنى نضل نعيش تفاصيل جديدة ونصنع ذكريات أحلى مع بعض، ونضل نختار بعض بكل يوم. وبدي حبنا يكبر مع الوقت، ونضل نكتشف أشياء جديدة ونبني مستقبل مليان لحظات حلوة.</p>
+<p class="rv">إنتِ مش مجرد اسم موجود على شاشة، إنتِ الشخص اللي حبيت أخصص إله هالتجربة كلها. ❤️</p>
+<div class="rv end"><button class="btn" id="sbtn">افتحي المفاجأة ❤️</button></div>
+</section>
+</div>
+<div id="toast">كل هالنبضات إلك يا صبا ❤️</div>
+<div id="final">صبا، هذا العالم صغير... بس مكانك فيه كبير. ❤️</div>
+<button id="back" aria-label="رجوع">↺</button>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),R=Math.random,TAU=Math.PI*2,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),E=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
+const rc=$('#rain'),hc=$('#heart'),rx=rc.getContext('2d'),hx=hc.getContext('2d'),sx=document.createElement('canvas').getContext('2d'),B=document.body,nm=$('#name');
+let W,H,dpr,mob,Q=0,T=0,slow=0,fc=0,ra=0,last=0,P,Wh,Hh,S,cx,cy,cw,ch,fs,ty0,cells=[],rows=[],frags=[],dust=[],tw=[],drops=[],rfs,px=-999,py=-999,ex=0,exT=9,boost=0,sur=0,sparks=[];
+const CH='01ABSLOVE♥<>{}/*+=;:#$%&XYZ23456789',POOL='01ABCDEFGHIJKLMNOPQRSTUVWXYZ<>{}[]/*+=;♥$#',RC=['#5a0a28','#5a0a28','#8a1038','#7a0f55','#c0138f','#ff2d95','#ff5fb0','#ffd6ea'];
+const stops=[[70,0,35],[150,5,80],[225,20,150],[255,70,170],[255,150,205],[255,236,246]];
+const pal=[...Array(40)].map((_,i)=>{const f=i/39*5,a=stops[f|0],b=stops[Math.min(5,(f|0)+1)],u=f%1;return`rgb(${a.map((v,k)=>v+(b[k]-v)*u|0)})`});
+const hp=t=>[16*Math.sin(t)**3,-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))];
+let yt=1e9,yb=-1e9;for(let i=0;i<400;i++){const y=hp(i/400*TAU)[1];yt=Math.min(yt,y);yb=Math.max(yb,y)}
+const yc=(yt+yb)/2,hu=yb-yt;
+nm.innerHTML=[...'SABA'].map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('');
+
+function size(){
+ mob=innerWidth<720;dpr=Math.min(devicePixelRatio||1,mob?1.5:2);W=innerWidth;H=innerHeight;
+ for(const c of[rc,hc]){c.width=W*dpr;c.height=H*dpr}
+ rx.setTransform(dpr,0,0,dpr,0,0);hx.setTransform(dpr,0,0,dpr,0,0);
+ build();rainInit();
+}
+function build(){
+ Wh=Math.min(W*.86,H*.55,560);S=Wh/32;Hh=hu*S;cx=W/2;cy=H*.45;fs=Wh*.125;ty0=-Hh*.03;
+ P=new Path2D;for(let i=0;i<=120;i++){const[x,y]=hp(i/120*TAU),X=x*S,Y=(y-yc)*S;i?P.lineTo(X,Y):P.moveTo(X,Y)}P.closePath();
+ const ins=(x,y)=>sx.isPointInPath(P,x,y);
+ cw=Wh/(mob?32:44);ch=cw*1.3;cells=[];rows=[];
+ for(let y=-Hh/2+ch/2;y<Hh/2;y+=ch){let a=1e9,b=-1e9;
+  for(let x=-Wh/2+cw/2;x<Wh/2;x+=cw){
+   if(!ins(x,y))continue;a=Math.min(a,x);b=Math.max(b,x);
+   const edge=!(ins(x-cw*1.1,y)&&ins(x+cw*1.1,y)&&ins(x,y-ch*1.1)&&ins(x,y+ch*1.1)),nx=x/(Wh/2),ny=y/(Hh/2),an=R()*TAU,rd=Wh*(.25+R()*.55);
+   cells.push({x,y,edge,sh:cl(.42+.5*(1-(nx*nx*.6+(ny+.1)**2*.5))+.35*Math.exp(-((nx+.35)**2+(ny+.4)**2)*7),.2,1),
+    th:edge?R()*.3:.3+.7*((y+Hh/2)/Hh*.8+R()*.2),c:R()*60|0,k:R()<.4,ph:R()*TAU,f:.6+R()*2.5,rx:Math.cos(an)*rd,ry:Math.sin(an)*rd,tx:0,ty:0});
+  }
+  if(b>a)rows.push([a-cw/2,b+cw/2,y]);
+ }
+ // text targets for "I love / you"
+ const w=Math.ceil(Wh),h=Math.ceil(Hh),mk=document.createElement('canvas');mk.width=w;mk.height=h;
+ const mkT=(ls,f)=>{const m2=mk.getContext('2d');m2.clearRect(0,0,w,h);m2.font=`900 ${f}px Orbitron,"Arial Black",sans-serif`;m2.textAlign='center';m2.textBaseline='middle';
+  ls.forEach(l=>m2.fillText(l[0],w/2,h/2+ty0+l[1]*f));
+  const d=m2.getImageData(0,0,w,h).data,st=Math.max(2,Wh/130),Tg=[];
+  for(let y=0;y<h;y+=st)for(let x=0;x<w;x+=st)if(d[((y|0)*w+(x|0))*4+3]>128)Tg.push([x-w/2+(R()-.5)*st,y-h/2+(R()-.5)*st]);
+  Tg.sort(()=>R()-.5);if(!Tg.length)Tg.push([0,0]);return Tg};
+ const T1=mkT([['I love',-.55],['you',.55]],fs),T2=mkT([['Happy',-1],['birthday',0],['to you',1]],fs*.8);
+ cells.forEach((c,i)=>{let t=T1[i%T1.length];c.tx=t[0];c.ty=t[1];t=T2[i%T2.length];c.ux=t[0];c.uy=t[1]});
+ // fragments
+ const ph=[["I love you"],["Je t’aime"],["Te amo"],["Seni seviyorum"],["Mi corazón"],["Forever"],["Happy birthday to you"],["Happy birthday to you"],["صبا",1],["صبصب",1],["You’re my favorite person"],["I love you"]];
+ frags=[];for(let n=0,g=0;n<(mob?24:40)&&g<500;g++){
+  const x=(R()-.5)*Wh*.92,y=(R()-.5)*Hh*.92;if(!ins(x,y)||(Math.abs(x)<Wh*.32&&Math.abs(y-ty0)<fs*1.45))continue;
+  const p=ph[R()*ph.length|0];frags.push({t:p[0],ar:p[1],x,y,s:Math.max(8,(8+R()*8)*Wh/380),b:.3+R()*.65,sp:.4+R()*1.2,ph:R()*TAU,w:R()<.35});n++}
+ dust=Array.from({length:mob?50:80},()=>({t:R()*TAU,sp:(.12+R()*.3)*(R()<.5?-1:1),o:1.01+R()*.12,ph:R()*TAU}));
+ tw=Array.from({length:50},()=>({x:R()*W,y:R()*H,ph:R()*TAU,f:1+R()*3}));
+}
+function rainInit(){rfs=mob?15:16;drops=[];const n=Math.ceil(W/rfs);
+ for(let i=0;i<n;i++)drops.push({i,y:-R()*H/rfs*1.2,sp:5+R()*14,row:-1,col:RC[R()*RC.length|0],ph:R()<.12?'SABA♥ILOVEYOU♥':0,k:R()*14|0});
+ rx.fillStyle='#020003';rx.fillRect(0,0,W,H)}
+function rain(dt){
+ rx.fillStyle='rgba(2,0,3,.16)';rx.fillRect(0,0,W,H);rx.font=rfs+'px "Share Tech Mono",monospace';rx.direction='ltr';rx.textAlign='left';rx.textBaseline='top';
+ for(const d of drops){d.y+=d.sp*dt;const row=d.y|0;
+  if(row!==d.row){d.row=row;const x=d.i*rfs,y=row*rfs,near=(x-px)**2+(y-py)**2<9000;
+   rx.fillStyle=near?'#ffe3f1':d.col;rx.fillText(d.ph?d.ph[d.k++%d.ph.length]:POOL[R()*POOL.length|0],x,y)}
+  if(d.row*rfs>H+20){d.y=-R()*30;d.sp=5+R()*14;d.row=-1}}
+ if(px>0){rx.fillStyle='#ff8cc8';for(let i=0;i<3;i++)rx.fillText(POOL[R()*POOL.length|0],px+(R()-.5)*120,py+(R()-.5)*120)}
+}
+function heart(dt){
+ hx.clearRect(0,0,W,H);hx.direction='ltr';
+ const ip=Math.min(1,T/8);
+ if(T<9){hx.fillStyle=pal[30];for(const p of tw){hx.globalAlpha=cl(T/1.2)*(1-cl((T-5)/3.5))*(.25+.75*Math.abs(Math.sin(T*p.f+p.ph)));hx.fillRect(p.x,p.y,1.6,1.6)}}
+ let m=0,ta=0,fr=0,bd=0;
+ if(T<8)ta=cl((T-6.5)/1.3);
+ else{const c=(T-8+5.5)%24;bd=(Math.floor((T-8+5.5)/24)&1)^1;ta=c<15?cl((c-4)/1.4):c<15.5?1-cl((c-15)*2):0;fr=(c<9||c>15)?0:cl((c-9)/1.5)*cl((15-c)/1.5);m=c<15?0:c<18?E((c-15)/3):c<20?1:c<23?1-E((c-20)/3):0}
+ exT+=dt;ex=exT<.2?exT/.2:(1-(exT-.2)/2>0?E(1-(exT-.2)/2):0);
+ boost+=((sur?1:0)-boost)*Math.min(1,dt*.7);
+ const bt=T%1.2,bb=Math.exp(-(((bt-.12)/.07)**2))+.6*Math.exp(-(((bt-.38)/.08)**2)),bs=1+(.04+.025*boost)*bb;
+ hx.save();hx.translate(cx,cy);hx.scale(bs,bs);
+ // scanlines
+ hx.fillStyle=pal[24];hx.globalAlpha=.2*(1-m)*ip*(1+boost*.5);
+ for(const r of rows)hx.fillRect(r[0],r[2]-.5,r[1]-r[0],1);
+ // cells
+ hx.font=`${cw*1.15}px "Share Tech Mono",monospace`;hx.textAlign='center';hx.textBaseline='middle';
+ const bump=ex+Math.sin(Math.PI*m)*.7,sw=((T*.3)%1.5)-.25;
+ for(const c of cells){
+  let a=cl((ip-c.th)*7);if(a<.01)continue;
+  a*=.72+.28*Math.sin(T*c.f+c.ph);if(R()<.003)a*=.25;
+  if(ta>.01&&m<.5&&Math.abs(c.x)<Wh*.32&&Math.abs(c.y-ty0)<fs*1.25)a*=1-.7*ta;
+  const yn=(c.y+Hh/2)/Hh,b=cl(c.sh*(1+.3*boost)+(c.edge?.22:0)+.3*Math.exp(-(((yn-sw)/.05)**2))+m*.45,0,1);
+  const tx=bd?c.ux:c.tx,ty=bd?c.uy:c.ty,x=c.x+(tx-c.x)*m+c.rx*bump,y=c.y+(ty-c.y)*m+c.ry*bump;
+  hx.globalAlpha=a;hx.fillStyle=pal[b*39|0];
+  if(m>.5)hx.fillRect(x-1,y-1,2.2,2.2);
+  else if(c.k)hx.fillRect(x-cw*.45,y-.6,cw*.9,1.3);
+  else{if(R()<.01)c.c=R()*60|0;hx.fillText(CH[c.c%CH.length],x,y)}
+ }
+ // centre text
+ if(ta>.01){hx.save();hx.globalAlpha=ta;hx.translate(0,ty0);const s=1+.015*Math.sin(T*2);hx.scale(s,s);
+  hx.font=`900 ${fs}px Orbitron,"Arial Black",sans-serif`;hx.lineJoin='round';hx.shadowColor='#ff2d95';hx.shadowBlur=22;hx.lineWidth=fs*.07;hx.strokeStyle='rgba(255,40,160,.9)';
+  for(const[t,y]of[['I love',-.55],['you',.55]]){hx.strokeText(t,0,y*fs);hx.fillStyle='#fff';hx.fillText(t,0,y*fs)}hx.restore()}
+ // fragments
+ if(fr>.01){for(const f of frags){const a=fr*f.b*Math.pow(.5+.5*Math.sin(T*f.sp+f.ph),1.5);if(a<.02)continue;
+  hx.globalAlpha=a;hx.font=`${f.s}px ${f.ar?'Cairo':'"Share Tech Mono"'},monospace`;hx.direction=f.ar?'rtl':'ltr';hx.fillStyle=f.w?'#fff0f8':'#ff9fd0';
+  hx.fillText(f.t,f.x+Math.sin(T*.3+f.ph)*5,f.y+Math.cos(T*.25+f.ph)*4)}hx.direction='ltr'}
+ // labels around the heart
+ if(ip>.85){hx.font=`${mob?11:13}px "Share Tech Mono",Cairo,monospace`;hx.fillStyle='#ff9fd0';
+  [["SABA",-.47,-.5],["صبا",.47,-.4],["صبصب",-.47,.3],["♥ 01001",.45,.46]].forEach((l,i)=>{hx.globalAlpha=(.25+.2*Math.sin(T*1.3+i*2))*(1-m);hx.fillText(l[0],l[1]*Wh,l[2]*Hh)})}
+ // edge dust
+ for(const d of dust){d.t+=d.sp*dt;for(let k=0;k<4;k++){const[x,y]=hp(d.t-k*d.sp*.07);
+  hx.globalAlpha=ip*(.85-k*.2)*(.5+.5*Math.sin(T*3+d.ph))*(1-m*.7);hx.fillStyle=pal[k?24:36];hx.fillRect(x*S*d.o-1,(y-yc)*S*d.o-1,2-k*.3,2-k*.3)}}
+ hx.restore();
+ // sparks
+ hx.textAlign='center';hx.textBaseline='middle';
+ for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.l-=dt;if(s.l<=0){sparks.splice(i,1);continue}
+  s.x+=s.vx*dt;s.y+=s.vy*dt;s.vx*=.985;s.vy=s.vy*.985+s.g*dt;hx.globalAlpha=cl(s.l/s.m);hx.fillStyle=s.w?'#ffe9f4':'#ff4fa8';
+  if(s.h){hx.font=s.z+'px sans-serif';hx.fillText('♥',s.x,s.y)}else hx.fillRect(s.x,s.y,2,2)}
+ hx.globalAlpha=1;
+}
+function boom(x,y,hearts){const n=hearts?20:(mob?70:110);for(let i=0;i<n;i++){const a=R()*TAU,v=hearts?40+R()*120:60+R()*340,m=1+R()*1.3;
+ sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(hearts?90:0),g:hearts?-30:60,l:m,m,w:R()<.3,h:hearts||R()<.12,z:10+R()*10})}}
+function loop(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;ra+=dt;
+ if(!Q){if(dt>.04){if(++slow>80){Q=1;B.classList.add('q')}}else if(slow>0)slow--}
+ rc.style.opacity=.85*cl((T-1.2)/3);
+ if(!Q||(fc++&1)){rain(ra);ra=0}
+ heart(dt);
+ hc.style.opacity=sur?1:1-.72*cl(scrollY/(H*.75));
+ requestAnimationFrame(loop)}
+// interactions
+addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY});
+addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY});
+addEventListener('pointerup',e=>{if(e.pointerType==='touch')setTimeout(()=>px=-999,700)});
+document.addEventListener('pointerleave',()=>px=-999);
+const tt=$('#toast');
+hc.addEventListener('click',e=>{if(!sx.isPointInPath(P,e.clientX-cx,e.clientY-cy))return;exT=0;boom(e.clientX,e.clientY);tt.classList.add('on');clearTimeout(tt._t);tt._t=setTimeout(()=>tt.classList.remove('on'),3400)});
+nm.addEventListener('click',()=>{[...nm.children].forEach(s=>{const r=s.getBoundingClientRect();boom(r.left+r.width/2,r.top+r.height/2,1)});nm.classList.add('aura');clearTimeout(nm._t);nm._t=setTimeout(()=>nm.classList.remove('aura'),3800)});
+$('#sbtn').onclick=()=>{sur=1;B.classList.add('sur');$('#dark').style.opacity=.9;scrollTo({top:0,behavior:'smooth'});setTimeout(()=>B.classList.add('lock'),1400)};
+$('#back').onclick=()=>location.reload();
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.3});
+document.querySelectorAll('.rv').forEach(p=>io.observe(p));
+const cap=$('#cap'),L=['Happy birthday to you.','You are my favorite person.','I made this little universe for you.'];let ci=0;
+setTimeout(()=>B.classList.add('go'),2500);setTimeout(()=>B.classList.add('go2'),9500);
+setInterval(()=>{if(T<9||sur)return;cap.style.opacity=0;setTimeout(()=>{cap.textContent=L[ci++%3];cap.style.opacity=.8},900)},5500);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth!==W||Math.abs(innerHeight-H)>150)size()},200)});
+const fl=[['900 30px Orbitron'],['16px "Share Tech Mono"'],['800 20px Cairo','صبا']].map(a=>document.fonts.load(a[0],a[1]));
+Promise.race([Promise.all(fl),new Promise(r=>setTimeout(r,1500))]).catch(()=>{}).then(()=>{size();last=performance.now();requestAnimationFrame(loop)});
+})();
+</script>
+</body>
+</html>
